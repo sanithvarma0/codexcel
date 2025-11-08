@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Add Challenge - Admin{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('admin') }}">Admin Panel</a></li>
+                <li class="breadcrumb-item active">Add Challenge</li>
+            </ol>
+        </nav>
+        <h2><i class="bi bi-plus-circle"></i> Add New Challenge</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_add_challenge') }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Challenge Title</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="input" class="form-label">Input Description</label>
+                        <textarea class="form-control" id="input" name="input" rows="2"></textarea>
+                        <small class="text-muted">Describe what input the program should expect</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="output" class="form-label">Expected Output</label>
+                        <textarea class="form-control font-monospace" id="output" name="output" rows="3" required></textarea>
+                        <small class="text-muted">The exact output expected from the correct solution</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="xp_reward" class="form-label">XP Reward</label>
+                        <input type="number" class="form-control" id="xp_reward" name="xp_reward" value="50" min="10" max="500" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="module_id" class="form-label">Module</label>
+                        <select class="form-select" id="module_id" name="module_id">
+                            <option value="">Select a module</option>
+                            {% for module in modules %}
+                            <option value="{{ module._id }}">{{ module.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Create Challenge
+                        </button>
+                        <a href="{{ url_for('admin') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

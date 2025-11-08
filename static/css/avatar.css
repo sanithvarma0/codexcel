@@ -1,0 +1,510 @@
+/* ========================================
+   CODEXCEL AVATAR COMPANION SYSTEM
+   Animated companion that reacts to events
+   ======================================== */
+
+/* ========== AVATAR CONTAINER ========== */
+.avatar-companion {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 120px;
+    height: 120px;
+    z-index: 9990;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.avatar-companion:hover {
+    transform: scale(1.1);
+}
+
+/* ========== AVATAR CHARACTER ========== */
+.avatar-character {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    animation: avatarIdle 3s ease-in-out infinite;
+}
+
+/* Avatar body */
+.avatar-body {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Avatar face */
+.avatar-face {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    animation: avatarBlink 5s infinite;
+}
+
+/* Avatar expression overlay */
+.avatar-expression {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* ========== AVATAR STATES ========== */
+
+/* Idle Animation */
+@keyframes avatarIdle {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* Blink Animation */
+@keyframes avatarBlink {
+    0%, 90%, 100% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 0;
+    }
+}
+
+/* Happy State */
+.avatar-companion.happy .avatar-body {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    animation: avatarBounce 0.5s ease-in-out;
+}
+
+.avatar-companion.happy .avatar-expression {
+    opacity: 1;
+    animation: avatarSpin 0.5s ease-in-out;
+}
+
+@keyframes avatarBounce {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1.2) translateY(-20px);
+    }
+}
+
+@keyframes avatarSpin {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.5);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* Excited State (Level Up) */
+.avatar-companion.excited .avatar-body {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+    animation: avatarJump 0.6s ease-in-out;
+}
+
+.avatar-companion.excited .avatar-character {
+    animation: avatarShake 0.5s ease-in-out;
+}
+
+@keyframes avatarJump {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    30% {
+        transform: scale(1.1) translateY(-40px);
+    }
+    50% {
+        transform: scale(1.15) translateY(-50px) rotate(10deg);
+    }
+    70% {
+        transform: scale(1.1) translateY(-40px) rotate(-10deg);
+    }
+}
+
+@keyframes avatarShake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-15deg);
+    }
+    75% {
+        transform: rotate(15deg);
+    }
+}
+
+/* Sad State (Error) */
+.avatar-companion.sad .avatar-body {
+    background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+    animation: avatarSad 1s ease-in-out;
+}
+
+@keyframes avatarSad {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(0.9) translateY(10px);
+    }
+}
+
+/* Thinking State (Code Running) */
+.avatar-companion.thinking .avatar-body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    animation: avatarPulse 1s ease-in-out infinite;
+}
+
+@keyframes avatarPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+/* Celebrating State */
+.avatar-companion.celebrating .avatar-body {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    animation: avatarCelebrate 0.8s ease-in-out;
+}
+
+@keyframes avatarCelebrate {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.2) rotate(-20deg);
+    }
+    50% {
+        transform: scale(1.3) rotate(0deg);
+    }
+    75% {
+        transform: scale(1.2) rotate(20deg);
+    }
+}
+
+/* ========== AVATAR SPEECH BUBBLE ========== */
+.avatar-speech-bubble {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 10px;
+    background: white;
+    color: #333;
+    padding: 15px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+    max-width: 300px;
+    opacity: 0;
+    transform: scale(0) translateY(20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.avatar-speech-bubble.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+.avatar-speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid white;
+}
+
+/* ========== AVATAR PARTICLE EFFECTS ========== */
+.avatar-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: avatarParticleFly 1.5s ease-out forwards;
+}
+
+@keyframes avatarParticleFly {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ========== AVATAR HALO (ACHIEVEMENT) ========== */
+.avatar-halo {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 20px;
+    border: 3px solid #FFD700;
+    border-radius: 50%;
+    opacity: 0;
+    animation: avatarHalo 2s ease-in-out infinite;
+}
+
+.avatar-companion.achievement .avatar-halo {
+    opacity: 1;
+}
+
+@keyframes avatarHalo {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* ========== AVATAR CUSTOMIZATION ========== */
+
+/* Robot Avatar */
+.avatar-companion.style-robot .avatar-body {
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    border-radius: 10px;
+}
+
+/* Cat Avatar */
+.avatar-companion.style-cat .avatar-body {
+    background: linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%);
+}
+
+.avatar-companion.style-cat::before,
+.avatar-companion.style-cat::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 25px solid #ff9a56;
+}
+
+.avatar-companion.style-cat::before {
+    left: 15px;
+    transform: rotate(-20deg);
+}
+
+.avatar-companion.style-cat::after {
+    right: 15px;
+    transform: rotate(20deg);
+}
+
+/* Ghost Avatar */
+.avatar-companion.style-ghost .avatar-body {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    border-radius: 50% 50% 0 0;
+}
+
+/* Wizard Avatar */
+.avatar-companion.style-wizard .avatar-body {
+    background: linear-gradient(135deg, #4776e6 0%, #8e54e9 100%);
+}
+
+.avatar-companion.style-wizard::before {
+    content: '🎩';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+}
+
+/* Alien Avatar */
+.avatar-companion.style-alien .avatar-body {
+    background: linear-gradient(135deg, #b721ff 0%, #21d4fd 100%);
+}
+
+/* ========== AVATAR SIZE VARIANTS ========== */
+.avatar-companion.size-small {
+    width: 80px;
+    height: 80px;
+}
+
+.avatar-companion.size-large {
+    width: 160px;
+    height: 160px;
+}
+
+/* ========== AVATAR POSITION VARIANTS ========== */
+.avatar-companion.position-left {
+    left: 20px;
+    right: auto;
+}
+
+.avatar-companion.position-top-right {
+    bottom: auto;
+    top: 80px;
+}
+
+/* ========== AVATAR INTERACTION HINTS ========== */
+.avatar-companion::before {
+    content: 'Click me!';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.avatar-companion:hover::before {
+    opacity: 1;
+}
+
+/* ========== AVATAR LEVEL INDICATOR ========== */
+.avatar-level-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border: 2px solid white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: avatarBadgePulse 2s ease-in-out infinite;
+}
+
+@keyframes avatarBadgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ========== AVATAR EMOTIONS LIBRARY ========== */
+.avatar-emotion-happy::before {
+    content: '😊';
+}
+
+.avatar-emotion-excited::before {
+    content: '🎉';
+}
+
+.avatar-emotion-sad::before {
+    content: '😢';
+}
+
+.avatar-emotion-thinking::before {
+    content: '🤔';
+}
+
+.avatar-emotion-celebrating::before {
+    content: '🥳';
+}
+
+.avatar-emotion-love::before {
+    content: '😍';
+}
+
+.avatar-emotion-cool::before {
+    content: '😎';
+}
+
+.avatar-emotion-surprised::before {
+    content: '😮';
+}
+
+/* ========== MOBILE RESPONSIVENESS ========== */
+@media (max-width: 768px) {
+    .avatar-companion {
+        width: 80px;
+        height: 80px;
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .avatar-body {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .avatar-face {
+        font-size: 2rem;
+    }
+    
+    .avatar-speech-bubble {
+        max-width: 200px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ========== AVATAR TRAIL EFFECT ========== */
+.avatar-trail {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.5;
+    animation: avatarTrail 1s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes avatarTrail {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}

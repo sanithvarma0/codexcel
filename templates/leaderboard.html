@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard - CodeXcel{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-3">
+            <i class="bi bi-trophy-fill text-warning"></i> Leaderboard
+        </h2>
+        <p class="text-muted">Top Python learners on CodeXcel</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th width="80">Rank</th>
+                                <th>Username</th>
+                                <th>Level</th>
+                                <th>XP</th>
+                                <th>Badges</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr {% if session.user_id == user._id|string %}class="table-primary"{% endif %}>
+                                <td>
+                                    {% if user.rank == 1 %}
+                                    <span class="badge bg-warning text-dark fs-6">
+                                        <i class="bi bi-trophy-fill"></i> #1
+                                    </span>
+                                    {% elif user.rank == 2 %}
+                                    <span class="badge bg-secondary fs-6">
+                                        <i class="bi bi-trophy"></i> #2
+                                    </span>
+                                    {% elif user.rank == 3 %}
+                                    <span class="badge bg-danger fs-6">
+                                        <i class="bi bi-trophy"></i> #3
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-light text-dark">
+                                        #{{ user.rank }}
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ user.username }}</strong>
+                                    {% if session.user_id == user._id|string %}
+                                    <span class="badge bg-info ms-2">You</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary">
+                                        <i class="bi bi-star-fill"></i> Level {{ user.level }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong class="text-success">{{ user.xp }}</strong> XP
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-award-fill"></i> {{ user.badges|length }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            
+                            {% if not users %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    No users yet. Be the first to join!
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

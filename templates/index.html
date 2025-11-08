@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to CodeXcel{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">
+            <i class="bi bi-rocket-takeoff text-primary"></i> CodeXcel
+        </h1>
+        <p class="lead mb-4 text-muted">
+            Level Up Your Python Skills Through Gamified Learning
+        </p>
+        <p class="fs-5 mb-5">
+            Master Python programming by solving challenges, earning XP, unlocking badges, and competing with peers!
+        </p>
+        
+        <div class="d-grid gap-3 d-sm-flex justify-content-center">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-5">
+                <i class="bi bi-person-plus"></i> Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-5">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose CodeXcel?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-trophy-fill text-warning" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Gamified Learning</h5>
+                        <p class="card-text">Earn XP, level up, and unlock badges as you complete coding challenges.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-code-slash text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Real-Time Code Execution</h5>
+                        <p class="card-text">Test your code instantly with our integrated Judge0 API execution engine.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-people-fill text-success" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Compete & Collaborate</h5>
+                        <p class="card-text">Climb the leaderboard and compete with fellow Python enthusiasts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section py-5 text-center">
+    <div class="container">
+        <h3 class="mb-4">Ready to Start Your Python Journey?</h3>
+        <a href="{{ url_for('register') }}" class="btn btn-success btn-lg">
+            <i class="bi bi-lightning-charge-fill"></i> Join Now - It's Free!
+        </a>
+    </div>
+</div>
+{% endblock %}

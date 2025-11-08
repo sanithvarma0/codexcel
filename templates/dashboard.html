@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CodeXcel{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="bi bi-speedometer2"></i> Welcome back, {{ user.username }}!
+        </h2>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white shadow stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1">Level</h6>
+                        <h2 class="mb-0" id="level-counter">{{ user.level }}</h2>
+                    </div>
+                    <i class="bi bi-star-fill" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1">Total XP</h6>
+                        <h2 class="mb-0" id="xp-counter">{{ user.xp }}</h2>
+                    </div>
+                    <i class="bi bi-lightning-charge-fill" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark shadow stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1">Badges</h6>
+                        <h2 class="mb-0" id="badge-counter">{{ user.badges|length }}</h2>
+                    </div>
+                    <i class="bi bi-trophy-fill" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-info text-white shadow stat-card {% if user.get('rank') == 1 %}position-1{% elif user.get('rank') == 2 %}position-2{% elif user.get('rank') == 3 %}position-3{% endif %}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1">Rank</h6>
+                        <h2 class="mb-0" id="rank-counter">#{{ user.get('rank', '-') }}</h2>
+                    </div>
+                    <i class="bi bi-bar-chart-fill" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-arrow-up-circle"></i> Level Progress
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Level {{ user.level }}</span>
+                    <span>{{ xp_progress }} / {{ xp_needed }} XP</span>
+                </div>
+                <div class="progress" style="height: 30px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated-custom bg-success" 
+                         id="level-progress-bar"
+                         role="progressbar" 
+                         style="width: 0%"
+                         aria-valuenow="{{ progress_percentage }}" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
+                        0%
+                    </div>
+                </div>
+                <p class="text-muted mt-2 mb-0">
+                    <i class="bi bi-info-circle"></i> {{ xp_needed - xp_progress }} XP until Level {{ user.level + 1 }}
+                </p>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-clock-history"></i> Recent Submissions
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_submissions %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Challenge</th>
+                                <th>Result</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for submission in recent_submissions %}
+                            <tr>
+                                <td>{{ submission.challenge_title }}</td>
+                                <td>
+                                    {% if submission.result == 'success' %}
+                                    <span class="badge bg-success">Success</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Failed</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ submission.timestamp|int }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center mb-0">
+                    No submissions yet. Start solving challenges!
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-trophy"></i> Your Badges
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if user.badges %}
+                <div class="d-flex flex-wrap gap-2">
+                    {% for badge in user.badges %}
+                    <span class="badge bg-warning text-dark p-2 fs-6">
+                        <i class="bi bi-award-fill"></i> {{ badge }}
+                    </span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted text-center mb-0">
+                    <i class="bi bi-lock"></i> No badges earned yet. Complete challenges to unlock badges!
+                </p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card shadow mt-4 bg-light">
+            <div class="card-body text-center">
+                <h5 class="card-title">Ready for a Challenge?</h5>
+                <p class="card-text">Test your Python skills and earn more XP!</p>
+                <a href="{{ url_for('modules') }}" class="btn btn-primary btn-gamified">
+                    <i class="bi bi-play-circle"></i> Start Learning
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Animate dashboard elements on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate stat counters
+    setTimeout(() => {
+        Gamification.animateCounter(
+            document.getElementById('level-counter'),
+            {{ user.level }},
+            800
+        );
+    }, 200);
+    
+    setTimeout(() => {
+        Gamification.animateCounter(
+            document.getElementById('xp-counter'),
+            {{ user.xp }},
+            1000
+        );
+    }, 400);
+    
+    setTimeout(() => {
+        Gamification.animateCounter(
+            document.getElementById('badge-counter'),
+            {{ user.badges|length }},
+            600
+        );
+    }, 600);
+    
+    {% if user.get('rank') %}
+    setTimeout(() => {
+        Gamification.animateCounter(
+            document.getElementById('rank-counter'),
+            {{ user.get('rank') }},
+            700,
+            '#'
+        );
+    }, 800);
+    {% endif %}
+    
+    // Animate progress bar
+    setTimeout(() => {
+        const progressBar = document.getElementById('level-progress-bar');
+        const targetPercentage = {{ "%.1f"|format(progress_percentage) }};
+        Gamification.animateProgressBar(progressBar, targetPercentage, 1500);
+    }, 1000);
+    
+    // Show welcome back message with particles on first load
+    const isFirstLoad = sessionStorage.getItem('dashboardLoaded') !== 'true';
+    if (isFirstLoad) {
+        setTimeout(() => {
+            Gamification.createParticleBurst(15, '#0d6efd');
+        }, 1500);
+        sessionStorage.setItem('dashboardLoaded', 'true');
+    }
+    
+    // Add tooltips to badges
+    const badges = document.querySelectorAll('.badge');
+    badges.forEach(badge => {
+        badge.classList.add('tooltip-gamified');
+        badge.setAttribute('data-tooltip', 'Achievement Unlocked!');
+    });
+});
+</script>
+{% endblock %}

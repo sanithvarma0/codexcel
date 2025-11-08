@@ -1,0 +1,430 @@
+/* ========================================
+   CODEXCEL UNLOCKABLE THEMES
+   Multiple theme variations
+   ======================================== */
+
+/* ========== BASE THEME VARIABLES ========== */
+:root {
+    --theme-primary: #0d6efd;
+    --theme-secondary: #6c757d;
+    --theme-success: #28a745;
+    --theme-danger: #dc3545;
+    --theme-warning: #ffc107;
+    --theme-info: #17a2b8;
+    --theme-bg: #f8f9fa;
+    --theme-text: #212529;
+    --theme-card-bg: #ffffff;
+    --theme-navbar-bg: #0d6efd;
+    --theme-code-bg: #1e1e1e;
+    --theme-code-text: #d4d4d4;
+}
+
+/* ========== DARK NEON THEME ========== */
+body.theme-dark-neon {
+    --theme-primary: #00ffff;
+    --theme-secondary: #ff00ff;
+    --theme-success: #00ff00;
+    --theme-danger: #ff0066;
+    --theme-warning: #ffff00;
+    --theme-info: #00ffff;
+    --theme-bg: #0a0a0a;
+    --theme-text: #00ffff;
+    --theme-card-bg: #1a1a1a;
+    --theme-navbar-bg: #000000;
+    --theme-code-bg: #0d0d0d;
+    --theme-code-text: #00ffff;
+    
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 100%);
+    color: var(--theme-text);
+}
+
+body.theme-dark-neon .card {
+    background: var(--theme-card-bg);
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+body.theme-dark-neon .navbar {
+    background: var(--theme-navbar-bg) !important;
+    border-bottom: 2px solid #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+body.theme-dark-neon .btn-primary {
+    background: linear-gradient(135deg, #00ffff, #0088ff);
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+body.theme-dark-neon h1, 
+body.theme-dark-neon h2, 
+body.theme-dark-neon h3 {
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+/* ========== RETRO TERMINAL THEME ========== */
+body.theme-retro-terminal {
+    --theme-primary: #00ff00;
+    --theme-secondary: #008000;
+    --theme-success: #00ff00;
+    --theme-danger: #ff0000;
+    --theme-warning: #ffff00;
+    --theme-info: #00ffff;
+    --theme-bg: #000000;
+    --theme-text: #00ff00;
+    --theme-card-bg: #0a0a0a;
+    --theme-navbar-bg: #000000;
+    --theme-code-bg: #000000;
+    --theme-code-text: #00ff00;
+    
+    background: #000000;
+    color: var(--theme-text);
+    font-family: 'Courier New', monospace;
+}
+
+body.theme-retro-terminal .card {
+    background: var(--theme-card-bg);
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+body.theme-retro-terminal .navbar {
+    background: var(--theme-navbar-bg) !important;
+    border-bottom: 2px solid #00ff00;
+}
+
+body.theme-retro-terminal .btn-primary {
+    background: transparent;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+}
+
+body.theme-retro-terminal .btn-primary:hover {
+    background: #00ff00;
+    color: #000000;
+}
+
+body.theme-retro-terminal::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 0, 0.03) 0px,
+        transparent 1px,
+        transparent 2px,
+        rgba(0, 255, 0, 0.03) 3px
+    );
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* ========== CYBER GRID THEME ========== */
+body.theme-cyber-grid {
+    --theme-primary: #00d4ff;
+    --theme-secondary: #ff006e;
+    --theme-success: #06ffa5;
+    --theme-danger: #ff006e;
+    --theme-warning: #ffbe0b;
+    --theme-info: #00d4ff;
+    --theme-bg: #0f0f23;
+    --theme-text: #00d4ff;
+    --theme-card-bg: #1a1a3e;
+    --theme-navbar-bg: #0f0f23;
+    --theme-code-bg: #0a0a1e;
+    --theme-code-text: #00d4ff;
+    
+    background: #0f0f23;
+    color: var(--theme-text);
+    position: relative;
+}
+
+body.theme-cyber-grid::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body.theme-cyber-grid .card {
+    background: var(--theme-card-bg);
+    border: 2px solid #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+body.theme-cyber-grid .navbar {
+    background: var(--theme-navbar-bg) !important;
+    border-bottom: 2px solid #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+body.theme-cyber-grid .btn-primary {
+    background: linear-gradient(135deg, #00d4ff, #ff006e);
+    border: 2px solid #00d4ff;
+    position: relative;
+    overflow: hidden;
+}
+
+body.theme-cyber-grid .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: cyberShine 3s infinite;
+}
+
+@keyframes cyberShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* ========== SUNSET GRADIENT THEME ========== */
+body.theme-sunset {
+    --theme-primary: #ff6b6b;
+    --theme-secondary: #ff8e53;
+    --theme-success: #4ecdc4;
+    --theme-danger: #ff6b6b;
+    --theme-warning: #ffe66d;
+    --theme-info: #a8dadc;
+    --theme-bg: #1d3557;
+    --theme-text: #f1faee;
+    --theme-card-bg: #457b9d;
+    --theme-navbar-bg: #1d3557;
+    --theme-code-bg: #0d1b2a;
+    --theme-code-text: #f1faee;
+    
+    background: linear-gradient(135deg, #1d3557 0%, #e63946 100%);
+    color: var(--theme-text);
+}
+
+body.theme-sunset .card {
+    background: var(--theme-card-bg);
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-sunset .navbar {
+    background: linear-gradient(135deg, #1d3557, #e63946) !important;
+}
+
+body.theme-sunset .btn-primary {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+    border: none;
+}
+
+/* ========== OCEAN DEPTHS THEME ========== */
+body.theme-ocean {
+    --theme-primary: #00b4d8;
+    --theme-secondary: #0077b6;
+    --theme-success: #90e0ef;
+    --theme-danger: #ef476f;
+    --theme-warning: #ffd166;
+    --theme-info: #48cae4;
+    --theme-bg: #03045e;
+    --theme-text: #caf0f8;
+    --theme-card-bg: #023e8a;
+    --theme-navbar-bg: #03045e;
+    --theme-code-bg: #01193e;
+    --theme-code-text: #caf0f8;
+    
+    background: linear-gradient(180deg, #03045e 0%, #0077b6 100%);
+    color: var(--theme-text);
+}
+
+body.theme-ocean .card {
+    background: var(--theme-card-bg);
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 180, 216, 0.2);
+}
+
+body.theme-ocean .navbar {
+    background: linear-gradient(135deg, #03045e, #0077b6) !important;
+}
+
+/* ========== FOREST NIGHT THEME ========== */
+body.theme-forest {
+    --theme-primary: #52b788;
+    --theme-secondary: #2d6a4f;
+    --theme-success: #95d5b2;
+    --theme-danger: #d62828;
+    --theme-warning: #f77f00;
+    --theme-info: #74c69d;
+    --theme-bg: #1b4332;
+    --theme-text: #d8f3dc;
+    --theme-card-bg: #2d6a4f;
+    --theme-navbar-bg: #081c15;
+    --theme-code-bg: #081c15;
+    --theme-code-text: #d8f3dc;
+    
+    background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
+    color: var(--theme-text);
+}
+
+body.theme-forest .card {
+    background: var(--theme-card-bg);
+    border: 2px solid #52b788;
+    box-shadow: 0 10px 30px rgba(82, 183, 136, 0.2);
+}
+
+/* ========== THEME TRANSITION ANIMATION ========== */
+body {
+    transition: all 0.5s ease-in-out;
+}
+
+.theme-transition {
+    animation: themeChange 0.5s ease-in-out;
+}
+
+@keyframes themeChange {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========== THEME UNLOCK ANIMATION ========== */
+.theme-unlock-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.theme-unlock-content {
+    text-align: center;
+    color: white;
+    animation: themeUnlock 1s ease-out;
+}
+
+.theme-preview {
+    width: 300px;
+    height: 200px;
+    border-radius: 15px;
+    margin: 20px auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: themePreviewFloat 2s ease-in-out infinite;
+}
+
+@keyframes themeUnlock {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotateY(-180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+@keyframes themePreviewFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ========== UNIVERSAL THEME SUPPORT ========== */
+body[class*="theme-"] .card,
+body[class*="theme-"] .navbar,
+body[class*="theme-"] .btn,
+body[class*="theme-"] .alert {
+    transition: all 0.3s ease-in-out;
+}
+
+body[class*="theme-"] main {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== THEME SELECTION UI ========== */
+.theme-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.theme-option {
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 150px;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.theme-option:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.theme-option.active {
+    border-color: #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+.theme-option.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.theme-option.locked::after {
+    content: '🔒';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+}
+
+.theme-option-name {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
